@@ -1,0 +1,18 @@
+[Unit]
+Description=MyAPART (AptCloud) FastAPI Backend Service
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/myapart/backend
+Environment="SERVE_FRONTEND=false"
+Environment="CORS_ORIGINS=*"
+Environment="REFERENCE_DATE=2026-11-25"
+ExecStart=/opt/myapart/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

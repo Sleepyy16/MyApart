@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyAPART — Manajemen Apartemen Cloud</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="config.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/views/dashboard.js" defer></script>
+  <script src="js/views/units.js" defer></script>
+  <script src="js/views/residents.js" defer></script>
+  <script src="js/views/billings.js" defer></script>
+  <script src="js/views/arrears.js" defer></script>
+  <script src="js/views/resident_portal.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2" />
+            <path d="M9 22v-4h6v4" />
+            <path d="M8 6h.01" />
+            <path d="M16 6h.01" />
+            <path d="M8 10h.01" />
+            <path d="M16 10h.01" />
+            <path d="M8 14h.01" />
+            <path d="M16 14h.01" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">MyAPART</div>
+          <div class="brand-subtitle">Manajemen apartemen</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu Utama">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+          </span>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-view="units" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18" />
+              <path d="M5 21V7l8-4v18" />
+              <path d="M19 21V11l-6-4" />
+              <path d="M9 9v.01" />
+              <path d="M9 13v.01" />
+              <path d="M9 17v.01" />
+            </svg>
+          </span>
+          <span>Kamar / Unit</span>
+        </button>
+
+        <button class="nav-item" data-view="residents" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          <span>Penghuni</span>
+        </button>
+
+        <button class="nav-item" data-view="billings" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+          </span>
+          <span>Tagihan</span>
+        </button>
+
+        <button class="nav-item" data-view="arrears" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </span>
+          <span>Rekap Tunggakan</span>
+        </button>
+
+        <div class="nav-divider"></div>
+        <div class="nav-section-label">Mode Aktor (Use Case)</div>
+
+        <div class="role-switcher" role="group" aria-label="Pilih Peran">
+          <button id="role-admin-btn" class="role-btn active" type="button">Pengelola Gedung</button>
+          <button id="role-resident-btn" class="role-btn" type="button">Portal Penghuni</button>
+        </div>
+
+        <button class="nav-item hidden" id="nav-resident-portal" data-view="resident-portal" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </span>
+          <span>Portal Penghuni</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="store-indicator">
+          <span class="status-dot" id="health-dot"></span>
+          <span>In-Memory JSON Store</span>
+        </div>
+        <div class="instance-badge" id="instance-badge">Instance: checking...</div>
+        <button id="reset-demo-btn" class="btn-reset-demo" type="button">Reset Data Demo</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="page-header">
+        <div class="header-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Buka Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Ringkasan okupansi unit, pemasukan bulanan, dan tunggakan aktif</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="date-pill" id="reference-date-pill">25 Nov 2026</span>
+        </div>
+      </header>
+
+      <main id="view-container" class="view-container">
+        <div class="loading-box">Memuat data MyAPART...</div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card"></div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>
